@@ -145,6 +145,27 @@
     <!-- SVG Definitions -->
     <svg width="0" height="0" class="absolute">
         <defs>
+            <!-- ริบบิ้นทองคำแบบพรีเมียม (เงางาม) -->
+            <linearGradient id="premiumGold" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#AA771C" />
+                <stop offset="30%" stop-color="#FDF5A6" />
+                <stop offset="50%" stop-color="#B38728" />
+                <stop offset="70%" stop-color="#FBF5B7" />
+                <stop offset="100%" stop-color="#8A5A19" />
+            </linearGradient>
+
+            <!-- พื้นกล่องสีเขียวมรกตหรูหรา -->
+            <linearGradient id="boxGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1B4D2E" />
+                <stop offset="100%" stop-color="#071E10" />
+            </linearGradient>
+
+            <!-- ฝากล่องสีเขียวสว่างขึ้นมานิดนึงให้มีมิติ -->
+            <linearGradient id="lidGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#246A3D" />
+                <stop offset="100%" stop-color="#113A1F" />
+            </linearGradient>
+
             <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#E5C07B" />
                 <stop offset="50%" stop-color="#F2D06B" />
@@ -267,15 +288,36 @@
             </div>
 
             <div id="box-svg-container" class="relative cursor-pointer transition-transform duration-500 hover:scale-105 z-10" onclick="handleOpenBox()">
-                <svg viewBox="0 0 200 200" class="w-56 h-56 md:w-72 md:h-72 drop-shadow-2xl">
-                    <rect x="30" y="70" width="140" height="110" rx="6" fill="#14592D" />
-                    <rect x="90" y="70" width="20" height="110" fill="url(#goldGradient)" />
-                    <rect x="25" y="55" width="150" height="25" rx="4" fill="#196B36" />
-                    <rect x="90" y="55" width="20" height="25" fill="url(#goldGradient)" />
-                    <rect x="25" y="65" width="150" height="8" fill="url(#goldGradient)" />
-                    <path d="M100 55 C85 25, 55 35, 70 50 C75 55, 95 55, 100 55 Z" fill="url(#goldGradient)" />
-                    <path d="M100 55 C115 25, 145 35, 130 50 C125 55, 105 55, 100 55 Z" fill="url(#goldGradient)" />
-                    <circle cx="100" cy="55" r="6" fill="#C59B27" />
+                <svg viewBox="0 0 200 200" class="w-56 h-56 md:w-72 md:h-72 drop-shadow-[0_20px_35px_rgba(11,61,27,0.5)]">
+                    <!-- Base Shadow -->
+                    <ellipse cx="100" cy="185" rx="70" ry="10" fill="rgba(0,0,0,0.3)" filter="blur(4px)" />
+                    
+                    <!-- Box Body -->
+                    <rect x="30" y="70" width="140" height="110" rx="8" fill="url(#boxGradient)" stroke="url(#premiumGold)" stroke-width="2" />
+                    <!-- Vertical Ribbon -->
+                    <rect x="85" y="70" width="30" height="110" fill="url(#premiumGold)" />
+                    <!-- Ribbon Reflection Line -->
+                    <rect x="99" y="70" width="2" height="110" fill="#FFFFFF" opacity="0.4" />
+                    
+                    <!-- Box Lid -->
+                    <rect x="22" y="45" width="156" height="35" rx="6" fill="url(#lidGradient)" stroke="url(#premiumGold)" stroke-width="2.5" />
+                    <!-- Lid Vertical Ribbon -->
+                    <rect x="85" y="45" width="30" height="35" fill="url(#premiumGold)" />
+                    <rect x="99" y="45" width="2" height="35" fill="#FFFFFF" opacity="0.4" />
+                    <!-- Lid Horizontal Ribbon -->
+                    <rect x="22" y="58" width="156" height="12" fill="url(#premiumGold)" />
+                    <rect x="22" y="63" width="156" height="2" fill="#FFFFFF" opacity="0.4" />
+
+                    <!-- Premium Bow -->
+                    <!-- Left Loop -->
+                    <path d="M 100 50 C 40 -10, 0 35, 65 65 C 80 75, 95 60, 100 50 Z" fill="url(#premiumGold)" />
+                    <path d="M 95 45 C 50 5, 20 35, 70 55" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.5" />
+                    <!-- Right Loop -->
+                    <path d="M 100 50 C 160 -10, 200 35, 135 65 C 120 75, 105 60, 100 50 Z" fill="url(#premiumGold)" />
+                    <path d="M 105 45 C 150 5, 180 35, 130 55" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.5" />
+                    <!-- Center Jewel / Knot -->
+                    <circle cx="100" cy="50" r="10" fill="url(#premiumGold)" stroke="#FFFFFF" stroke-width="1.5" />
+                    <circle cx="100" cy="48" r="4" fill="#FFFFFF" opacity="0.4" />
                 </svg>
             </div>
             
@@ -286,17 +328,23 @@
 
         <!-- Section 2: Box Opened (Top Down) -->
         <div id="view-box-opened" class="relative w-[280px] h-[280px] md:w-[350px] md:h-[350px] my-6 mx-auto animate-fade-scale hidden">
-            <div class="absolute inset-0 bg-[#041a0b] border-[16px] md:border-[20px] border-[#14592D] rounded-3xl shadow-[inset_0_15px_30px_rgba(0,0,0,0.8),_0_20px_40px_rgba(0,0,0,0.2)] z-10 overflow-hidden" id="eggs-container">
+            <!-- Box Container inside -->
+            <div class="absolute inset-0 bg-[#041a0b] border-[12px] md:border-[16px] border-[#1B4D2E] ring-4 ring-[#D4AF37] ring-inset rounded-3xl shadow-[inset_0_20px_40px_rgba(0,0,0,0.9),_0_20px_40px_rgba(0,0,0,0.3)] z-10 overflow-hidden" id="eggs-container">
                 <!-- Eggs will be generated here by JS -->
             </div>
 
-            <div class="absolute inset-[-4px] md:inset-[-6px] bg-[#196B36] rounded-3xl border border-[#228B45] shadow-2xl flex items-center justify-center z-30 animate-lid-open pointer-events-none origin-bottom">
-                <div class="absolute w-full h-10 md:h-12 bg-gradient-to-r from-[#E5C07B] to-[#D4AF37]"></div>
-                <div class="absolute h-full w-10 md:h-12 bg-gradient-to-b from-[#E5C07B] to-[#D4AF37]"></div>
-                <svg viewBox="0 0 100 100" class="w-24 h-24 md:w-32 md:h-32 absolute drop-shadow-lg">
-                    <path d="M50 50 C15 10, -20 50, 20 80 C35 90, 45 65, 50 50 Z" fill="url(#goldGradient)" />
-                    <path d="M50 50 C85 10, 120 50, 80 80 C65 90, 55 65, 50 50 Z" fill="url(#goldGradient)" />
-                    <circle cx="50" cy="50" r="12" fill="#C59B27" />
+            <!-- Flown Away Lid (Premium Version) -->
+            <div class="absolute inset-[-6px] md:inset-[-8px] rounded-3xl border-[3px] border-[#D4AF37] shadow-2xl flex items-center justify-center z-30 animate-lid-open pointer-events-none origin-bottom" style="background: linear-gradient(135deg, #246A3D, #0A2A16);">
+                <div class="absolute w-full h-10 md:h-12 bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] shadow-[0_2px_10px_rgba(0,0,0,0.3)]"></div>
+                <div class="absolute h-full w-10 md:h-12 bg-gradient-to-b from-[#BF953F] via-[#FCF6BA] to-[#B38728] shadow-[0_2px_10px_rgba(0,0,0,0.3)]"></div>
+                <svg viewBox="0 0 100 100" class="w-32 h-32 md:w-40 md:h-40 absolute drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]">
+                    <path d="M 50 50 C 10 0, -10 40, 30 70 C 40 80, 45 60, 50 50 Z" fill="url(#premiumGold)" />
+                    <path d="M 50 50 C 90 0, 110 40, 70 70 C 60 80, 55 60, 50 50 Z" fill="url(#premiumGold)" />
+                    <!-- Highlights -->
+                    <path d="M 45 45 C 20 15, 5 35, 35 60" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.6" />
+                    <path d="M 55 45 C 80 15, 95 35, 65 60" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.6" />
+                    <circle cx="50" cy="50" r="10" fill="url(#premiumGold)" stroke="#FFFFFF" stroke-width="1.5" />
+                    <circle cx="50" cy="48" r="4" fill="#FFFFFF" opacity="0.4" />
                 </svg>
             </div>
         </div>
@@ -360,7 +408,8 @@
             
             <div class="w-full mb-6 flex flex-col items-center">
                 <div class="w-40 h-40 md:w-48 md:h-48 mb-2 flex items-center justify-center relative">
-                    <img id="resImg" src="" alt="Prize" crossorigin="anonymous" class="w-full h-full object-contain mix-blend-multiply z-10" onerror="this.style.display='none'" />
+                    <!-- ลบ crossorigin="anonymous" และ onerror ซ่อนรูปออก -->
+                    <img id="resImg" src="" alt="Prize" class="w-full h-full object-contain mix-blend-multiply z-10" />
                 </div>
                 <span id="resPrizeName" class="text-2xl font-bold block leading-tight text-[#0b3d1b] whitespace-pre-line text-center mt-2">
                     <!-- Prize Name -->
@@ -654,7 +703,11 @@
             document.getElementById('resName').innerText = user.name;
             document.getElementById('resPhone').innerText = user.phone;
             document.getElementById('resPrizeName').innerText = wonPrize.fullText || wonPrize.text;
-            document.getElementById('resImg').src = wonPrize.img;
+            
+            // อัปเดตและบังคับให้รูปภาพแสดงเสมอ
+            const resImg = document.getElementById('resImg');
+            resImg.src = wonPrize.img;
+            resImg.style.display = 'block'; 
 
             // Generate Confetti
             const confettiContainer = document.getElementById('confetti-container');
